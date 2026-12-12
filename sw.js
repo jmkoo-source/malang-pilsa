@@ -1,7 +1,7 @@
 /* 말랑필사 오프라인 캐시
    내 파일: 네트워크 먼저(새 버전이 바로 보이게), 안 되면 저장본 — 인터넷이 없어도 열리게.
    글꼴(CDN·구글 폰트): 저장본 먼저(주소에 버전이 박혀 있어 바뀌지 않는다). */
-const CACHE = 'malangps-v1-lock';
+const CACHE = 'malangps-v2-lock'; // 12/12 고사성어·명언 300장씩으로 늘림
 const CORE = [
   './', 'index.html', 'site.lock', 'manifest.webmanifest', 'icons/favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];

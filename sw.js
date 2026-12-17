@@ -1,7 +1,7 @@
 /* 말랑필사 오프라인 캐시
    내 파일: 네트워크 먼저(새 버전이 바로 보이게), 안 되면 저장본 — 인터넷이 없어도 열리게.
    글꼴(CDN·구글 폰트): 저장본 먼저(주소에 버전이 박혀 있어 바뀌지 않는다). */
-const CACHE = 'malangps-v3-lock'; // 12/12 고사성어·명언 300장씩, 12/14 명언 500장으로 늘림
+const CACHE = 'malangps-v4-lock'; // 12/12 고사성어·명언 300장씩, 12/14 명언 500장으로 늘림
 const CORE = [
   './', 'index.html', 'site.lock', 'manifest.webmanifest', 'icons/favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];
@@ -9,8 +9,9 @@ const CORE = [
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
+// 말랑 앱들은 같은 주소 아래에 있어 저장 칸을 함께 쓴다 — 내 옛 저장본만 지운다(다른 앱 것은 건드리지 않는다)
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('malangps-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
   const req = e.request;

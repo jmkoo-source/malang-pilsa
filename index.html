@@ -136,6 +136,9 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-o
     var v = document.getElementById('lb-in').value.trim(), m = /[#&]k=([A-Za-z0-9_-]{22})/.exec(v);
     var k = m ? m[1] : (RX.test(v) ? v : null);
     if (!k) { lock('none'); return; }
+    // 붙여 넣은 링크에 #k= 말고 다른 것(&s=… 등)이 붙어 있으면 주소로 옮겨 둔다 — 열린 페이지가 읽을 수 있게
+    var hi = v.indexOf('#'), more = m && hi >= 0 ? v.slice(hi + 1).split('&').filter(function (p) { return p && p.slice(0, 2) !== 'k='; }) : [];
+    if (more.length) { try { history.replaceState(null, '', location.pathname + location.search + '#' + more.join('&')); } catch (e) {} }
     had = ls(); open(k);
   });
 
